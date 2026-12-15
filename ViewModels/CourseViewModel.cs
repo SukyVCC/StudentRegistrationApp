@@ -7,11 +7,17 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using Windows.UI.Xaml;
+using StudentRegistrationApp.Data;
 
 namespace StudentRegistrationApp.ViewModels
 {
+    
+
     public class CourseViewModel : INotifyPropertyChanged
     {
+        // use data from the database to populate the courses collection
+        
+
         public ObservableCollection<Course> Courses
         {
             get;
