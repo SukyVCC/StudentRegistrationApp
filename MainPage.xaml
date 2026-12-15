@@ -1,0 +1,46 @@
+﻿<Page
+    x:Class="StudentRegistrationApp.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:StudentRegistrationApp"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid Padding="20">
+        <StackPanel>
+            <TextBlock Text="Course Registration"
+                            FontSize="28"
+                            Margin="0,0,0,20"/>
+            <TextBox Header="Course Code"
+                          Text="{Binding CourseCode,
+                          Mode=TwoWay}"/>
+            <TextBox Header="Course Name"
+                          Text="{Binding CourseName,
+                          Mode=TwoWay}"/>
+            <Button Content="Register Course"
+                         Margin="0,10,0,10"
+                         Command="{Binding RegisterCourseCommand}"/>
+
+            <ListView
+                SelectedItem="{Binding SelectedCourse, Mode=TwoWay}"
+                ItemsSource="{Binding Courses}">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding CourseCode}"
+                                 Width="100"/>
+                            <TextBlock Text="{Binding CourseName}"/>
+
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            <Button Content="Remove Course"
+                    Margin="0,10,0,10"
+                    Command="{Binding RemoveCourseCommand}"
+                    Visibility="{Binding RemoveCourseButtonVisibility}"/>
+        </StackPanel>
+    </Grid>
+</Page>
