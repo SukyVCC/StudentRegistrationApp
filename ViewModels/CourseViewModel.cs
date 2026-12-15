@@ -1,6 +1,7 @@
 ﻿using StudentRegistrationApp.Commands;
 using StudentRegistrationApp.Models;
 using StudentRegistrationApp.ViewModels;
+using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -16,6 +17,11 @@ namespace StudentRegistrationApp.ViewModels
             get;
         }
               = new ObservableCollection<Course>();
+
+        private readonly ObservableCollection<Course> allCourses =
+            new ObservableCollection<Course>();
+
+        private bool isFiltering;
 
         private string courseCode;
         public string CourseCode
@@ -39,6 +45,28 @@ namespace StudentRegistrationApp.ViewModels
             }
         }
 
+        private int courseCredits;
+        public int CourseCredits
+        {
+            get => courseCredits;
+            set
+            {
+                courseCredits = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private bool isVisible;
+        public bool IsVisible
+        {
+            get => isVisible;
+            set
+            {
+                isVisible = value;
+                OnPropertyChanged();
+            }
+        }
+
         private Course selectedCourse;
         public Course SelectedCourse
         {
@@ -51,8 +79,21 @@ namespace StudentRegistrationApp.ViewModels
             }
         }
 
+        private string searchText;
+        public string SearchText
+        {
+            get => searchText;
+            set
+            {
+                searchText = value;
+                OnPropertyChanged();
+            }
+        }
+
         public Visibility RemoveCourseButtonVisibility =>
             SelectedCourse != null ? Visibility.Visible : Visibility.Collapsed;
+
+        public ICommand SearchCoursesCommand { get; }
 
         public ICommand RemoveCourseCommand { get; }
 
@@ -64,7 +105,8 @@ namespace StudentRegistrationApp.ViewModels
                 new RelayCommand(RegisterCourse);
             RemoveCourseCommand =
                 new RelayCommand(RemoveCourse);
-
+            SearchCoursesCommand =
+                new RelayCommand(SearchCourses);
         }
 
         private void RemoveCourse()
@@ -72,22 +114,69 @@ namespace StudentRegistrationApp.ViewModels
             if (SelectedCourse != null)
             {
                 Courses.Remove(SelectedCourse);
+                allCourses.Remove(SelectedCourse);
                 SelectedCourse = null;
             }
         }
+
         private void RegisterCourse()
         {
-            Courses.Add(new Course
+            var course = new Course
             {
                 CourseCode = CourseCode,
-                CourseName = CourseName
-            });
+                CourseName = CourseName,
+                CourseCredits = CourseCredits,
+                IsVisible = true
+            };
+
+            allCourses.Add(course);
+
+            if (!isFiltering || CourseMatchesSearch(course, SearchText))
+            {
+                Courses.Add(course);
+            }
 
             CourseCode = "";
             CourseName = "";
+            CourseCredits = 0;
+            IsVisible = true;
 
             OnPropertyChanged(nameof(CourseCode));
             OnPropertyChanged(nameof(CourseName));
+            OnPropertyChanged(nameof(CourseCredits));
+            OnPropertyChanged(nameof(IsVisible));
+        }
+
+        private void SearchCourses()
+        {
+            // changes the visibility of courses based on the search text
+            isFiltering = !string.IsNullOrWhiteSpace(SearchText);
+
+            Courses.Clear();
+
+            foreach (var course in allCourses)
+            {
+                course.IsVisible = CourseMatchesSearch(course, SearchText);
+
+                if (course.IsVisible)
+                {
+                    Courses.Add(course);
+                }
+            }
+
+            OnPropertyChanged(nameof(IsVisible));
+        }
+
+        private static bool CourseMatchesSearch(Course course, string searchText)
+        {
+            if (string.IsNullOrWhiteSpace(searchText))
+            {
+                return true;
+            }
+
+            var query = searchText.Trim();
+            return (course.CourseCode?.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0) ||
+                   (course.CourseName?.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0);
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

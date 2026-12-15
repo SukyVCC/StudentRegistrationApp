@@ -5,7 +5,7 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="StudentRegistrationApp.csproj">
+  <Project Path="StudentRegistrationApp.csproj" Id="d704a4cd-1c4b-4a04-a9b3-20d34db6c65b">
     <Platform Solution="*|ARM" Project="ARM" />
     <Platform Solution="*|ARM64" Project="ARM64" />
     <Platform Solution="*|x64" Project="x64" />
