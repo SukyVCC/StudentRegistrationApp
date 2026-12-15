@@ -16,7 +16,20 @@ namespace StudentRegistrationApp.ViewModels
     public class CourseViewModel : INotifyPropertyChanged
     {
         // use data from the database to populate the courses collection
-        
+        public void LoadCoursesFromDatabase()
+        {
+            var courses = SeedData.GetCourses();
+            allCourses.Clear();
+            Courses.Clear();
+            foreach (var course in courses)
+            {
+                allCourses.Add(course);
+                if (course.IsVisible)
+                {
+                    Courses.Add(course);
+                }
+            }
+        }
 
         public ObservableCollection<Course> Courses
         {
