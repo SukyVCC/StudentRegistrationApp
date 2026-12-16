@@ -44,8 +44,6 @@
                                  Width="200"/>
                             <TextBlock Text="{Binding CourseCredits}"
                                  Width="100"/>
-                            <TextBlock Text="{Binding IsVisible}"
-                                 Width="100"/>
                         </StackPanel>
                     </DataTemplate>
                 </ListView.ItemTemplate>

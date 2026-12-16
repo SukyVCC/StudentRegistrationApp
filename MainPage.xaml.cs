@@ -23,10 +23,12 @@ namespace StudentRegistrationApp
             public MainPage()
             {
                this.InitializeComponent();
-     
-                 DataContext =
-                    new CourseViewModel();
-            }
+            CourseViewModel courseViewModel = new CourseViewModel();
+            courseViewModel.LoadCoursesFromDatabase();
+
+            DataContext =
+                    courseViewModel;
+        }
 
         public static Visibility NotNullToVisibility(object obj)
         {

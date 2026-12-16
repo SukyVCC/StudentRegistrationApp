@@ -18,15 +18,37 @@ namespace StudentRegistrationApp.ViewModels
         // use data from the database to populate the courses collection
         public void LoadCoursesFromDatabase()
         {
-            var courses = SeedData.GetCourses();
-            allCourses.Clear();
-            Courses.Clear();
-            foreach (var course in courses)
+            try
             {
-                allCourses.Add(course);
-                if (course.IsVisible)
+                CourseDB.InitializeDatabaseAsync();
+                var coursesFromDb = CourseDB.GetCoursesFromDatabase();
+                allCourses.Clear();
+                Courses.Clear();
+                foreach (var course in coursesFromDb)
                 {
-                    Courses.Add(course);
+                    allCourses.Add(course);
+                    if (course.IsVisible)
+                    {
+                        Courses.Add(course);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Handle the exception (e.g., log it, show an error message)
+                Console.WriteLine(new InvalidOperationException("Failed to load courses from the database.", ex));
+
+                // Fallback to seed data if database loading fails
+                var courses = SeedData.GetCourses();
+                allCourses.Clear();
+                Courses.Clear();
+                foreach (var course in courses)
+                {
+                    allCourses.Add(course);
+                    if (course.IsVisible)
+                    {
+                        Courses.Add(course);
+                    }
                 }
             }
         }
@@ -207,5 +229,6 @@ namespace StudentRegistrationApp.ViewModels
                 this,
                 new PropertyChangedEventArgs(propertyName));
         }
+
     }
 }
