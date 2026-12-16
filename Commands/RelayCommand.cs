@@ -15,7 +15,10 @@ namespace StudentRegistrationApp.Commands
             this.execute = execute;
         }
 
+        // This was in the instructions, but it is not used in this implementation.
+        // Not sure if I should remove
         public event EventHandler CanExecuteChanged;
+
 
         public bool CanExecute(object parameter)
         {
