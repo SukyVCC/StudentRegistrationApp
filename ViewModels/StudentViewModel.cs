@@ -1,4 +1,7 @@
-﻿using System;
+﻿using StudentRegistrationApp.Commands;
+using StudentRegistrationApp.Data;
+using StudentRegistrationApp.Models;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -7,8 +10,6 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
-using StudentRegistrationApp.Models;
-using StudentRegistrationApp.Commands;
 
 namespace StudentRegistrationApp.ViewModels
 {
@@ -29,6 +30,43 @@ namespace StudentRegistrationApp.ViewModels
 
         private readonly ObservableCollection<Student> allStudents = 
             new ObservableCollection<Student>();
+
+        public void LoadStudentsFromDatabase()
+        {
+            try 
+            { 
+                StudentDB.InitializeDatabaseAsync();
+                var studentsFromDb = StudentDB.GetStudentsFromDatabase();
+                allStudents.Clear();
+                Students.Clear();
+                foreach (var student in studentsFromDb)
+                {
+                    allStudents.Add(student);
+                    if (student.IsVisible)
+                    {
+                        Students.Add(student);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Handle the exception (e.g., log it, show an error message)
+                Console.WriteLine(new InvalidOperationException("Failed to find database.", ex));
+
+                // Fallback to seed data if database loading fails
+                var students = SeedData.GetStudents();
+                allStudents.Clear();
+                Students.Clear();
+                foreach (var student in students)
+                {
+                    allStudents.Add(student);
+                    if (student.IsVisible)
+                    {
+                        Students.Add(student);
+                    }
+                }
+            }
+        }
 
         private bool isFiltering;
         private string searchText;

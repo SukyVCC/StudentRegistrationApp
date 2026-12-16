@@ -13,28 +13,37 @@ public class StudentDB
     private const string ConnectionString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CourseRegistration;Integrated Security=True";
     public static async void InitializeDatabaseAsync()
     {
-        await ApplicationData.Current.LocalFolder.CreateFileAsync("Data/studentRegistrationApp.db", CreationCollisionOption.OpenIfExists);
-        string dbpath = System.IO.Path.Combine(ApplicationData.Current.LocalFolder.Path, "Data/studentRegistrationApp.db");
-        using (SqliteConnection db =
-           new SqliteConnection($"Filename={dbpath}"))
+        try
         {
-            db.Open();
+            await ApplicationData.Current.LocalFolder.CreateFileAsync("./Data/studentRegistrationApp.db", CreationCollisionOption.OpenIfExists);
+            string dbpath = System.IO.Path.Combine(ApplicationData.Current.LocalFolder.Path, "./Data/studentRegistrationApp.db");
+            using (SqliteConnection db =
+               new SqliteConnection($"Filename={dbpath}"))
+            {
+                db.Open();
 
-            String tableCommand = "CREATE TABLE IF NOT " +
-                "EXISTS Students (Primary_Key INTEGER PRIMARY KEY, " +
-                "StudentId INTEGER NOT NULL, " +
-                "StudentName NVARCHAR(256) NOT NULL)";
+                String tableCommand = "CREATE TABLE IF NOT " +
+                    "EXISTS Students (Primary_Key INTEGER PRIMARY KEY, " +
+                    "StudentId INTEGER NOT NULL, " +
+                    "StudentName NVARCHAR(256) NOT NULL)";
 
-            SqliteCommand createTable = new SqliteCommand(tableCommand, db);
+                SqliteCommand createTable = new SqliteCommand(tableCommand, db);
 
-            createTable.ExecuteReader();
+                createTable.ExecuteReader();
+            }
         }
+        catch (Exception ex)
+        {
+            // Handle the exception (e.g., log it, show an error message)
+            Console.WriteLine(new InvalidOperationException("Failed to initialize the database.", ex));
+        }
+
     }
 
     public static List<Student> GetStudentsFromDatabase()
     {
         List<Student> students = new List<Student>();
-        string dbpath = System.IO.Path.Combine(ApplicationData.Current.LocalFolder.Path, "Data/studentRegistrationApp.db");
+        string dbpath = System.IO.Path.Combine(ApplicationData.Current.LocalFolder.Path, "./Data/studentRegistrationApp.db");
         using (SqliteConnection db =
            new SqliteConnection($"Filename={dbpath}"))
         {

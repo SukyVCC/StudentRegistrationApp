@@ -24,16 +24,16 @@ namespace StudentRegistrationApp.Data
         {
             return new List<Student>
             {
-                new Student { StudentId = 1, StudentName = "Alice Johnson" },
-                new Student { StudentId = 2, StudentName = "Bob Smith" },
-                new Student { StudentId = 3, StudentName = "Charlie Brown" },
-                new Student { StudentId = 4, StudentName = "Diana Prince" },
-                new Student { StudentId = 5, StudentName = "Ethan Hunt" },
-                new Student { StudentId = 6, StudentName = "Fiona Gallagher" },
-                new Student { StudentId = 7, StudentName = "George Washington" },
-                new Student { StudentId = 8, StudentName = "Hannah Montana" },
-                new Student { StudentId = 9, StudentName = "Ian Fleming" },
-                new Student { StudentId = 10, StudentName = "Jane Austen" }
+                new Student { StudentId = 1, StudentName = "Alice Johnson", IsVisible = true },
+                new Student { StudentId = 2, StudentName = "Bob Smith", IsVisible = true },
+                new Student { StudentId = 3, StudentName = "Charlie Brown", IsVisible = true },
+                new Student { StudentId = 4, StudentName = "Diana Prince", IsVisible = true },
+                new Student { StudentId = 5, StudentName = "Ethan Hunt", IsVisible = true },
+                new Student { StudentId = 6, StudentName = "Fiona Gallagher", IsVisible = true },
+                new Student { StudentId = 7, StudentName = "George Washington", IsVisible = true },
+                new Student { StudentId = 8, StudentName = "Hannah Montana", IsVisible = true },
+                new Student { StudentId = 9, StudentName = "Ian Fleming", IsVisible = true },
+                new Student { StudentId = 10, StudentName = "Jane Austen", IsVisible = true }
             };
         }
     }

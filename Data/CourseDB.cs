@@ -9,33 +9,41 @@ using Windows.Storage;
 
 public class CourseDB
 {
-    private const string ConnectionString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CourseRegistration;Integrated Security=True";
+    // private const string ConnectionString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CourseRegistration;Integrated Security=True";
 
     public static async void InitializeDatabaseAsync()
     {
-        await ApplicationData.Current.LocalFolder.CreateFileAsync("Data/studentRegistrationApp.db", CreationCollisionOption.OpenIfExists);
-        string dbpath = System.IO.Path.Combine(ApplicationData.Current.LocalFolder.Path, "Data/studentRegistrationApp.db");
-        using (SqliteConnection db =
-           new SqliteConnection($"Filename={dbpath}"))
+        try
         {
-            db.Open();
+            await ApplicationData.Current.LocalFolder.CreateFileAsync("./Data/studentRegistrationApp.db", CreationCollisionOption.OpenIfExists);
+            string dbpath = System.IO.Path.Combine(ApplicationData.Current.LocalFolder.Path, "./Data/studentRegistrationApp.db");
+            using (SqliteConnection db =
+               new SqliteConnection($"Filename={dbpath}"))
+            {
+                db.Open();
 
-            String tableCommand = "CREATE TABLE IF NOT " +
-                "EXISTS Courses (Primary_Key INTEGER PRIMARY KEY, " +
-                "CourseCode NVARCHAR(256) NOT NULL, " +
-                "CourseName NVARCHAR(256) NOT NULL, " +
-                "CourseCredits INTEGER NOT NULL, " +
-                "IsVisible BOOLEAN NOT NULL DEFAULT 1)";
+                String tableCommand = "CREATE TABLE IF NOT " +
+                    "EXISTS Courses (Primary_Key INTEGER PRIMARY KEY, " +
+                    "CourseCode NVARCHAR(256) NOT NULL, " +
+                    "CourseName NVARCHAR(256) NOT NULL, " +
+                    "CourseCredits INTEGER NOT NULL, " +
+                    "IsVisible BOOLEAN NOT NULL DEFAULT 1)";
 
-            SqliteCommand createTable = new SqliteCommand(tableCommand, db);
+                SqliteCommand createTable = new SqliteCommand(tableCommand, db);
 
-            createTable.ExecuteReader();
+                createTable.ExecuteReader();
+            }
+        }
+        catch (Exception ex)
+        {
+            // Handle the exception (e.g., log it, show an error message)
+            Console.WriteLine(new InvalidOperationException("Failed to find database.", ex));
         }
     }
 
     public static void AddCourse(string inputText)
     {
-        string dbpath = System.IO.Path.Combine(ApplicationData.Current.LocalFolder.Path, "Data/studentRegistrationApp.db");
+        string dbpath = System.IO.Path.Combine(ApplicationData.Current.LocalFolder.Path, "./Data/studentRegistrationApp.db");
         using (SqliteConnection db =
           new SqliteConnection($"Filename={dbpath}"))
         {
@@ -61,7 +69,7 @@ public class CourseDB
     {
         List<String> entries = new List<string>();
 
-        string dbpath = System.IO.Path.Combine(ApplicationData.Current.LocalFolder.Path, "Data/sqliteSample.db");
+        string dbpath = System.IO.Path.Combine(ApplicationData.Current.LocalFolder.Path, "./Data/studentRegistrationApp.db");
         using (SqliteConnection db =
            new SqliteConnection($"Filename={dbpath}"))
         {
@@ -84,7 +92,7 @@ public class CourseDB
     public static List<Course> GetCoursesFromDatabase()
     {
         var courses = new List<Course>();
-        string dbpath = System.IO.Path.Combine(ApplicationData.Current.LocalFolder.Path, "Data/sqliteSample.db");
+        string dbpath = System.IO.Path.Combine(ApplicationData.Current.LocalFolder.Path, "./Data/studentRegistrationApp.db");
         using (var connection = new SQLiteConnection($"Filename={dbpath}"))
         {
             connection.Open();

@@ -20,21 +20,20 @@ namespace StudentRegistrationApp
 {
     public sealed partial class MainPage
     {
-            public MainPage()
-            {
-               this.InitializeComponent();
-            CourseViewModel courseViewModel = new CourseViewModel();
-            courseViewModel.LoadCoursesFromDatabase();
-
-            DataContext =
-                    courseViewModel;
-        }
-
-        public static Visibility NotNullToVisibility(object obj)
+        public MainPage()
         {
-            return obj != null ? Visibility.Visible : Visibility.Collapsed;
+            this.InitializeComponent();
         }
 
+        public void ViewCourses_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(Pages.CourseView));
+        }
+
+        public void ViewStudents_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(Pages.StudentView));
+        }
     }
 
 }
