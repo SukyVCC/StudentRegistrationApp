@@ -10,5 +10,6 @@ namespace StudentRegistrationApp.Models
     {
         public int StudentId { get; set; }
         public string StudentName { get; set; }
+        public bool IsVisible { get; set; }
     }
 }
