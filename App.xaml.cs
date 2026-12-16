@@ -14,6 +14,7 @@ using Windows.UI.Xaml.Data;
 using Windows.UI.Xaml.Input;
 using Windows.UI.Xaml.Media;
 using Windows.UI.Xaml.Navigation;
+using Microsoft.Data.Sqlite;
 
 namespace StudentRegistrationApp
 {
@@ -31,6 +32,12 @@ namespace StudentRegistrationApp
             this.InitializeComponent();
             this.Suspending += OnSuspending;
         }
+
+        private string connectionString =
+        @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=NORTHWIND;Integrated Security=SSPI";
+
+        public string ConnectionString { get => connectionString; set => connectionString = value; }
+
 
         /// <summary>
         /// Invoked when the application is launched normally by the end user.  Other entry points

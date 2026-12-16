@@ -37,6 +37,14 @@
             <Button Content="Search"
         Margin="0,10,0,10"
         Command="{Binding SearchCoursesCommand}"/>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Code"
+                    Width="100"/>
+                <TextBlock Text="Name"
+                    Width="200"/>
+                <TextBlock Text="Credits"
+                    Width="100"/>
+            </StackPanel>
             <ListView
         SelectedItem="{Binding SelectedCourse, Mode=TwoWay}"
         ItemsSource="{Binding Courses}">
@@ -53,10 +61,7 @@
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>
-            <Button Content="Remove Course"
-            Margin="0,10,0,10"
-            Command="{Binding RemoveCourseCommand}"
-            Visibility="{Binding RemoveCourseButtonVisibility}"/>
+            
         </StackPanel>
     </Grid>
 </Page>

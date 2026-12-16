@@ -14,30 +14,56 @@
         HorizontalAlignment="Right"
         VerticalAlignment="Top"
         Click="BackToMainMenuButton_Click"/>
+        
         <StackPanel>
             <TextBlock Text="Student Registration"
          FontSize="28"
          Margin="0,0,0,20"/>
+            <TextBlock Text="Enter student name!"
+                FontSize="20"
+                Foreground="Red"
+                Name="WarningTextblock"
+                Visibility="Collapsed"/>
             <TextBox Header="Student Name"
          Text="{Binding StudentName, 
-         Mode=TwoWay}"/>
-            <TextBox Header="Course"
-         Text="Placeholder, Implimentdon't forget, okay? okay I'm hungry"
-         Margin="0,10,0,0"/>
+         Mode=TwoWay}" Name="StudentNameTextBox"/>
+            <ComboBox Header="Course" ItemsSource="{Binding AllCourses}" />
+            <Button Content="Register Student"
+                Margin="0,10,0,10"
+                Command="{Binding RegisterStudentCommand}"/>
+            
+            <TextBox Header="Search Students"
+                Text="{Binding SearchText, Mode=TwoWay, 
+                UpdateSourceTrigger=PropertyChanged}"/>
+            <Button Content="Search"
+                Margin="0,10,0,10"
+                Command="{Binding SearchStudentsCommand}"/>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Name"
+                    Width="200"/>
+                <TextBlock Text="Courses"
+                    Width="100"/>
+            </StackPanel>
             <ListView
                 SelectedItem="{Binding SelectedStudent, Mode=TwoWay}"
                 ItemsSource="{Binding Students}">
+                
                 <ListView.ItemTemplate>
                     <DataTemplate>
+                        
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{Binding StudentName}"
-          Width="200"/>
-                            <TextBlock Text="{Binding CourseCode}"
-          Width="100"/>
+                                Width="200"/>
+                            <TextBlock Text="{Binding CourseList}"
+                                Width="100"/>
                         </StackPanel>
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>
+            <Button Content="Remove Student"
+                Margin="0,10,0,10"
+                Command="{Binding RemoveStudentCommand}"
+                Visibility="{Binding RemoveStudentButtonVisibility}"/>
         </StackPanel>
     </Grid>
 </Page>

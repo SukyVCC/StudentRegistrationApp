@@ -10,6 +10,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
+using Windows.UI.Xaml;
 
 namespace StudentRegistrationApp.ViewModels
 {
@@ -135,11 +136,41 @@ namespace StudentRegistrationApp.ViewModels
                 if (studentName != value)
                 {
                     studentName = value;
+                }
+            }
+        }
+
+        private string courseList;
+        public string CourseList
+        {
+            get => courseList;
+            set
+            {
+                if (courseList != value)
+                {
+                    courseList = value;
                     OnPropertyChanged();
                 }
             }
         }
 
+        // Ideally, this reads the Course DB and makes a list of all courses available for registration
+        // For now, this is hardcoded for demonstration purposes
+        public List<String> AllCourses { get; set; } = new List<string>
+        {
+            "Computer Science",
+            "Mathematics",
+            "English Literature",
+            "History",
+            "Biology", 
+            "Physics"
+        };
+
+
+        public Visibility RemoveStudentButtonVisibility =>
+            SelectedStudent != null ? Visibility.Visible : Visibility.Collapsed;
+        public Visibility WarningTextblockVisibility =>
+            string.IsNullOrWhiteSpace(StudentName) ?  Visibility.Visible : Visibility.Collapsed;
         public ICommand RegisterStudentCommand { get; }
         public ICommand RemoveStudentCommand { get; }
         public ICommand SearchStudentsCommand { get; }
@@ -160,8 +191,14 @@ namespace StudentRegistrationApp.ViewModels
             {
                 StudentId = StudentId,
                 StudentName = StudentName,
-                IsVisible = true
+                IsVisible = true,
+                Courses = new List<Course>()
             };
+
+            if (string.IsNullOrEmpty(student.StudentName))
+            {
+                return;
+            }   
 
             allStudents.Add(student);
 
@@ -173,9 +210,11 @@ namespace StudentRegistrationApp.ViewModels
             StudentId = 0;
             StudentName = string.Empty;
             IsVisible = true;
+            CourseList = string.Empty;
 
             OnPropertyChanged(nameof(StudentId));
             OnPropertyChanged(nameof(StudentName));
+            OnPropertyChanged(nameof(CourseList));
             OnPropertyChanged(nameof(IsVisible));
         }
 
@@ -203,6 +242,7 @@ namespace StudentRegistrationApp.ViewModels
             else
             {
                 isFiltering = true;
+                
                 var filteredStudents = allStudents
                     .Where(s => s.StudentName.IndexOf(SearchText, StringComparison.OrdinalIgnoreCase) >= 0)
                     .ToList();
@@ -215,5 +255,6 @@ namespace StudentRegistrationApp.ViewModels
 
             OnPropertyChanged(nameof(IsVisible));
         }
+
     }
 }

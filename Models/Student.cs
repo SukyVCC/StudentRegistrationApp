@@ -11,5 +11,20 @@ namespace StudentRegistrationApp.Models
         public int StudentId { get; set; }
         public string StudentName { get; set; }
         public bool IsVisible { get; set; }
+        public List<Course> Courses { get; set; } = new List<Course>();
+        public string CourseList
+        {
+            get
+            {
+                if (Courses != null && Courses.Count > 0)
+                {
+                    return string.Join(", ", Courses.Select(c => c.CourseCode));
+                }
+                else
+                {
+                    return "N/A";
+                }
+            }
+        }
     }
 }

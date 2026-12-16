@@ -14,6 +14,7 @@ using Windows.UI.Xaml.Media;
 using Windows.UI.Xaml.Navigation;
 using StudentRegistrationApp.ViewModels;
 
+
 // The Blank Page item template is documented at https://go.microsoft.com/fwlink/?LinkId=234238
 
 namespace StudentRegistrationApp.Pages
@@ -38,5 +39,6 @@ namespace StudentRegistrationApp.Pages
             // Navigate back to the main menu page
             Frame.Navigate(typeof(MainPage));
         }
+
     }
 }
