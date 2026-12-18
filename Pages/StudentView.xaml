@@ -16,22 +16,12 @@
         Click="BackToMainMenuButton_Click"/>
         
         <StackPanel>
-            <TextBlock Text="Student Registration"
-         FontSize="28"
-         Margin="0,0,0,20"/>
-            <TextBlock Text="Enter student name!"
-                FontSize="20"
-                Foreground="Red"
-                Name="WarningTextblock"
-                Visibility="Collapsed"/>
-            <TextBox Header="Student Name"
-         Text="{Binding StudentName, 
-         Mode=TwoWay}" Name="StudentNameTextBox"/>
-            <ComboBox Header="Course" ItemsSource="{Binding AllCourses}" />
-            <Button Content="Register Student"
-                Margin="0,10,0,10"
-                Command="{Binding RegisterStudentCommand}"/>
-            
+            <TextBlock Text="Students"
+                FontSize="28"
+                Margin="0,0,0,20"/>
+            <Button Content="Add A Student"
+                Command="{Binding AddStudentModalVisibilityCommand}"
+                Margin="0,0,0,10"/>
             <TextBox Header="Search Students"
                 Text="{Binding SearchText, Mode=TwoWay, 
                 UpdateSourceTrigger=PropertyChanged}"/>
@@ -65,5 +55,37 @@
                 Command="{Binding RemoveStudentCommand}"
                 Visibility="{Binding RemoveStudentButtonVisibility}"/>
         </StackPanel>
+        <Grid Margin="0" Background="#80FFFFFF" VerticalAlignment="Stretch"
+            Visibility="{Binding AddStudentModalVisibility}">
+            <StackPanel MinWidth="300" MaxWidth="700" Padding="30" 
+                        Background="White" BorderBrush="Gray" 
+                        BorderThickness="2">
+                <Grid>
+                    <Button Content="X" 
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Command="{Binding AddStudentModalVisibilityCommand}"/>
+                    <TextBlock Text="Student Registration"
+                    FontSize="28"
+                    Margin="0,0,0,20"/>
+                </Grid>
+                <TextBlock Text="Enter student name!"
+                   FontSize="20"
+                   Foreground="Red"
+                   Name="WarningTextblock"
+                   Visibility="Collapsed"/>
+                <TextBox Header="Student Name"
+                    Text="{Binding StudentName, 
+                    Mode=TwoWay}" Name="StudentNameTextBox"/>
+                <ComboBox Header="Course" ItemsSource="{Binding AllCourses}" />
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="Register Student"
+                   Margin="0,10,0,10"
+                   Command="{Binding RegisterStudentCommand}"/>
+                    <Button Content="Cancel"
+                    Command="{Binding AddStudentModalVisibilityCommand}"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
     </Grid>
 </Page>

@@ -34,6 +34,7 @@ namespace StudentRegistrationApp.ViewModels
 
         public void LoadStudentsFromDatabase()
         {
+            AddStudentModalVisibility = Visibility.Collapsed;
             try 
             { 
                 StudentDB.InitializeDatabaseAsync();
@@ -105,11 +106,9 @@ namespace StudentRegistrationApp.ViewModels
             get => selectedStudent;
             set
             {
-                if (selectedStudent != value)
-                {
-                    selectedStudent = value;
-                    OnPropertyChanged();
-                }
+                selectedStudent = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(RemoveStudentButtonVisibility));
             }
         }
 
@@ -124,6 +123,16 @@ namespace StudentRegistrationApp.ViewModels
                     studentId = value;
                     OnPropertyChanged();
                 }
+            }
+        }
+
+        private Visibility addStudentModalVisibility;
+        public Visibility AddStudentModalVisibility 
+        {
+            get => addStudentModalVisibility;
+            set {
+                addStudentModalVisibility = value;
+                OnPropertyChanged();
             }
         }
 
@@ -171,9 +180,11 @@ namespace StudentRegistrationApp.ViewModels
             SelectedStudent != null ? Visibility.Visible : Visibility.Collapsed;
         public Visibility WarningTextblockVisibility =>
             string.IsNullOrWhiteSpace(StudentName) ?  Visibility.Visible : Visibility.Collapsed;
+
         public ICommand RegisterStudentCommand { get; }
         public ICommand RemoveStudentCommand { get; }
         public ICommand SearchStudentsCommand { get; }
+        public ICommand AddStudentModalVisibilityCommand { get; }
 
         public StudentViewModel()
         {
@@ -183,6 +194,8 @@ namespace StudentRegistrationApp.ViewModels
                 new RelayCommand(RemoveStudent);
             SearchStudentsCommand = 
                 new RelayCommand(SearchStudents);
+            AddStudentModalVisibilityCommand =
+                new RelayCommand(ToggleAddStudentModalVisibility);
         }
 
         private void RegisterStudent()
@@ -210,11 +223,13 @@ namespace StudentRegistrationApp.ViewModels
             StudentName = string.Empty;
             IsVisible = Visibility.Visible;
             CourseList = string.Empty;
+            AddStudentModalVisibility = Visibility.Collapsed;
 
             OnPropertyChanged(nameof(StudentId));
             OnPropertyChanged(nameof(StudentName));
             OnPropertyChanged(nameof(CourseList));
             OnPropertyChanged(nameof(IsVisible));
+            OnPropertyChanged(nameof(AddStudentModalVisibility));
         }
 
         private void RemoveStudent()
@@ -260,5 +275,9 @@ namespace StudentRegistrationApp.ViewModels
             OnPropertyChanged(nameof(IsVisible));
         }
 
+        private void ToggleAddStudentModalVisibility()
+        {
+            AddStudentModalVisibility = (AddStudentModalVisibility == Visibility.Visible) ? Visibility.Collapsed : Visibility.Visible;
+        }
     }
 }
