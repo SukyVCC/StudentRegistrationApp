@@ -12,11 +12,14 @@
         <StackPanel>
             <TextBlock Text="Student Registration App"
                 FontSize="28"
+                Margin="0,0,0,0"/>
+            <TextBlock Text="Welcome!"
+                FontSize="16"
                 Margin="0,0,0,20"/>
-            <Button Content="View Courses"
+            <Button Content="View All Courses"
                 Margin="0,0,0,10"
                 Click="ViewCourses_Click"/>
-            <Button Content="View Students"
+            <Button Content="View All Students"
                 Margin="0,10,0,10"
                 Click="ViewStudents_Click"/>
         </StackPanel>
