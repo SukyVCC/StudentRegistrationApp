@@ -85,8 +85,8 @@ namespace StudentRegistrationApp.ViewModels
             }
         }
 
-        private bool isVisible = true;
-        public bool IsVisible
+        private Visibility isVisible;
+        public Visibility IsVisible
         {
             get => isVisible;
             set
@@ -191,7 +191,6 @@ namespace StudentRegistrationApp.ViewModels
             {
                 StudentId = StudentId,
                 StudentName = StudentName,
-                IsVisible = true,
                 Courses = new List<Course>()
             };
 
@@ -209,7 +208,7 @@ namespace StudentRegistrationApp.ViewModels
 
             StudentId = 0;
             StudentName = string.Empty;
-            IsVisible = true;
+            IsVisible = Visibility.Visible;
             CourseList = string.Empty;
 
             OnPropertyChanged(nameof(StudentId));
@@ -228,26 +227,31 @@ namespace StudentRegistrationApp.ViewModels
             }
         }
 
+        private static bool StudentMatchesSearch(Student student, string searchText)
+        {
+            if (string.IsNullOrEmpty(searchText))
+            {
+                return true;
+            }
+
+            var query = searchText.Trim();
+            string idString = student.StudentId.ToString();
+
+            return (student.StudentName?.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0) || 
+                (idString?.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0);
+        }
+
         private void SearchStudents()
         {
-            if (string.IsNullOrWhiteSpace(SearchText))
+            isFiltering = !string.IsNullOrWhiteSpace(SearchText);
+            Students.Clear();
+
+            foreach (var student in allStudents)
             {
-                isFiltering = false;
-                Students.Clear();
-                foreach (var student in allStudents)
-                {
-                    Students.Add(student);
-                }
-            }
-            else
-            {
-                isFiltering = true;
-                
-                var filteredStudents = allStudents
-                    .Where(s => s.StudentName.IndexOf(SearchText, StringComparison.OrdinalIgnoreCase) >= 0)
-                    .ToList();
-                Students.Clear();
-                foreach (var student in filteredStudents)
+                bool visibleBool = StudentMatchesSearch(student, SearchText);
+                IsVisible = visibleBool ? Visibility.Visible : Visibility.Collapsed;
+
+                if (visibleBool)
                 {
                     Students.Add(student);
                 }
