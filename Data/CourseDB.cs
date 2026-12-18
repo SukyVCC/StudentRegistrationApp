@@ -107,8 +107,7 @@ public class CourseDB
                         {
                             CourseCode = reader.GetString(0),
                             CourseName = reader.GetString(1),
-                            CourseCredits = reader.GetInt32(2),
-                            IsVisible = reader.GetBoolean(3)
+                            CourseCredits = reader.GetInt32(2)
                         };
                         courses.Add(course);
                     }

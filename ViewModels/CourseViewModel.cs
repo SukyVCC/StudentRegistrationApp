@@ -18,6 +18,7 @@ namespace StudentRegistrationApp.ViewModels
         // use data from the database to populate the courses collection
         public void LoadCoursesFromDatabase()
         {
+            AddCourseModalVisibility = Visibility.Collapsed;
             try
             {
                 CourseDB.InitializeDatabaseAsync();
@@ -27,10 +28,9 @@ namespace StudentRegistrationApp.ViewModels
                 foreach (var course in coursesFromDb)
                 {
                     allCourses.Add(course);
-                    if (course.IsVisible)
-                    {
-                        Courses.Add(course);
-                    }
+
+                    Courses.Add(course);
+                    
                 }
             }
             catch (Exception ex)
@@ -45,10 +45,8 @@ namespace StudentRegistrationApp.ViewModels
                 foreach (var course in courses)
                 {
                     allCourses.Add(course);
-                    if (course.IsVisible)
-                    {
-                        Courses.Add(course);
-                    }
+                    Courses.Add(course);
+                    
                 }
             }
         }
@@ -97,13 +95,24 @@ namespace StudentRegistrationApp.ViewModels
             }
         }
 
-        private bool isVisible;
-        public bool IsVisible
+        private Visibility isVisible;
+        public Visibility IsVisible
         {
             get => isVisible;
             set
             {
                 isVisible = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private Visibility addCourseVisibility;
+        public Visibility AddCourseModalVisibility
+        {
+            get => addCourseVisibility;
+            set 
+            {
+                addCourseVisibility = value;
                 OnPropertyChanged();
             }
         }
@@ -131,14 +140,25 @@ namespace StudentRegistrationApp.ViewModels
             }
         }
 
-        public Visibility RemoveCourseButtonVisibility =>
-            SelectedCourse != null ? Visibility.Visible : Visibility.Collapsed;
+        private Visibility removeCourseButtonVisibility;
+        public Visibility RemoveCourseButtonVisibility
+        {
+            get => removeCourseButtonVisibility;
+            set
+            {   
+                removeCourseButtonVisibility = SelectedCourse != null ? Visibility.Visible : Visibility.Collapsed;
+                OnPropertyChanged();
+            }
+        }
 
         public ICommand SearchCoursesCommand { get; }
 
         public ICommand RemoveCourseCommand { get; }
 
         public ICommand RegisterCourseCommand { get; }
+        public ICommand CourseModalVisibility { get; }
+
+
 
         public CourseViewModel()
         {
@@ -148,6 +168,8 @@ namespace StudentRegistrationApp.ViewModels
                 new RelayCommand(RemoveCourse);
             SearchCoursesCommand =
                 new RelayCommand(SearchCourses);
+            CourseModalVisibility =
+                new RelayCommand(ToggleAddCourseModalVisibility);
         }
 
         private void RemoveCourse()
@@ -166,8 +188,7 @@ namespace StudentRegistrationApp.ViewModels
             {
                 CourseCode = CourseCode,
                 CourseName = CourseName,
-                CourseCredits = CourseCredits,
-                IsVisible = true
+                CourseCredits = CourseCredits
             };
 
             allCourses.Add(course);
@@ -180,8 +201,10 @@ namespace StudentRegistrationApp.ViewModels
             CourseCode = "";
             CourseName = "";
             CourseCredits = 0;
-            IsVisible = true;
+            IsVisible = Visibility.Visible;
+            AddCourseModalVisibility = Visibility.Collapsed;
 
+            OnPropertyChanged(nameof(AddCourseModalVisibility));
             OnPropertyChanged(nameof(CourseCode));
             OnPropertyChanged(nameof(CourseName));
             OnPropertyChanged(nameof(CourseCredits));
@@ -197,9 +220,10 @@ namespace StudentRegistrationApp.ViewModels
 
             foreach (var course in allCourses)
             {
-                course.IsVisible = CourseMatchesSearch(course, SearchText);
+                bool visibleBool = CourseMatchesSearch(course, SearchText);
+                IsVisible = visibleBool ? Visibility.Visible : Visibility.Collapsed;
 
-                if (course.IsVisible)
+                if (visibleBool)
                 {
                     Courses.Add(course);
                 }
@@ -218,6 +242,18 @@ namespace StudentRegistrationApp.ViewModels
             var query = searchText.Trim();
             return (course.CourseCode?.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0) ||
                    (course.CourseName?.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0);
+        }
+
+        private void ToggleAddCourseModalVisibility() 
+        {
+            if (AddCourseModalVisibility == Visibility.Visible)
+            {
+                AddCourseModalVisibility = Visibility.Collapsed;
+            }
+            else 
+            {
+                AddCourseModalVisibility = Visibility.Visible;
+            }
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

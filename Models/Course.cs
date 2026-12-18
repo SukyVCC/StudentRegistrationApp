@@ -11,6 +11,5 @@ namespace StudentRegistrationApp.Models
         public string CourseCode { get; set; }
         public string CourseName { get; set; }
         public int CourseCredits { get; set; }
-        public bool IsVisible { get; set; } = true;
     }
 }
